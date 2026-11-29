@@ -3,6 +3,9 @@
  if (location.hostname !== 'landing.edgefocus.ru') return;
  const query = new URLSearchParams(location.search);
  if (['qa', 'audit', 'verify', 'deploy'].some(key => query.has(key))) return;
+ // AgentHub invitations accept shareable URLs. Do not pass query or arbitrary
+ // fragment values to provider SDKs that also collect the full page URL.
+ if (document.documentElement?.dataset.agenthubStep && (query.size || (location.hash && location.hash !== '#main'))) return;
 
         (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();

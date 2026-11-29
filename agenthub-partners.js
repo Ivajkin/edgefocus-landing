@@ -8,7 +8,7 @@
     'ladder_3_solution',
     'ladder_4_proof',
     'ladder_5_offer',
-    'ladder_6_intent',
+    'ladder_6_preparation',
     'ladder_7_publish_page',
   ];
   const actions = {
@@ -21,13 +21,14 @@
   const stage = stageEvents[step - 1];
   if (!stage) return;
   const locale = document.documentElement.lang === 'ru' ? 'ru' : 'en';
-  const qa = ['qa', 'audit', 'verify', 'deploy'].some(key => new URLSearchParams(location.search).has(key));
+  const query = new URLSearchParams(location.search);
+  const qa = ['qa', 'audit', 'verify', 'deploy'].some(key => query.has(key));
   const visited = new Set();
 
   function track(event) {
     if (visited.has(event)) return;
     visited.add(event);
-    if (qa || location.hostname !== 'landing.edgefocus.ru') return;
+    if (location.hostname !== 'landing.edgefocus.ru' || query.size || (location.hash && location.hash !== '#main')) return;
 
     const now = Date.now();
     const key = campaign + ':' + event;

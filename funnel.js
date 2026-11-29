@@ -61,6 +61,13 @@
                 url = new URL(destination, window.location.href);
             } catch (_) { return; }
 
+            if (Object.hasOwn(anchor.dataset, 'agenthubGuide')) {
+                if (url.origin !== window.location.origin || url.username || url.password || !/^\/(en|ru)\/agenthub-partners\/$/.test(url.pathname)) return;
+                url.search = QA_MARKERS.some(key => incoming.has(key)) ? '?qa=1' : '';
+                anchor.href = url.toString();
+                return;
+            }
+
             if (productLink && url.origin === window.location.origin) {
                 const language = ['ru', 'en'].includes(anchor.dataset.productLanguage)
                     ? anchor.dataset.productLanguage : document.documentElement.lang === 'ru' ? 'ru' : 'en';

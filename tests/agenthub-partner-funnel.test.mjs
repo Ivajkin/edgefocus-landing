@@ -66,7 +66,7 @@ function runFunnel({step = 7, search = '', hostname = 'landing.edgefocus.ru', st
 
 test('counts landing stages and outbound actions once per visit with fixed metadata', () => {
   const storage = new Map();
-  const first = runFunnel({storage, search: '?email=private@example.com'});
+  const first = runFunnel({storage});
   first.click('unknown');
   first.click('publish');
   first.click('publish');
@@ -88,4 +88,29 @@ test('shares the site QA marker contract and keeps QA on handoff links', () => {
     assert.equal(new URL(visit.link.href).searchParams.get('qa'), '1');
   }
   assert.equal(runFunnel({hostname: '127.0.0.1'}).events.length, 0);
+});
+
+test('looking at preparation does not count as publishing intent', () => {
+  const visit = runFunnel({step: 6});
+  assert.deepEqual(visit.events.map(([name]) => name), ['ladder_6_preparation']);
+  visit.click('intent');
+  assert.deepEqual(visit.events.map(([name]) => name), ['ladder_6_preparation', 'ladder_6_intent']);
+});
+
+test('both analytics layers ignore invitation URLs containing unapproved query or fragment values', () => {
+  for (const url of [
+    'https://landing.edgefocus.ru/en/agenthub-partners/?email=private@example.com',
+    'https://landing.edgefocus.ru/en/agenthub-partners/#private',
+  ]) {
+    const location = new URL(url);
+    const documentElement = {lang: 'en', dataset: {agenthubStep: '1'}};
+    for (const script of ['analytics.js', 'agenthub-partners.js']) {
+      runInNewContext(read(script), {
+        location,
+        URLSearchParams,
+        window: {posthog: {capture: () => assert.fail('should not capture')}},
+        document: {documentElement, querySelector: () => null, addEventListener() {}},
+      });
+    }
+  }
 });
