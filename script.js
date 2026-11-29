@@ -8,10 +8,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const language = document.documentElement.lang;
   const legacyLanguage = params.get('lang');
   const localePath = code => code === 'en' ? '/' : `/${code}/`;
-  if (supported.includes(legacyLanguage)) {
+  let saved;
+  try { saved = localStorage.getItem('edgefocus-lang'); } catch (_) { /* Optional preference. */ }
+  const browserLanguage = (navigator.language || 'en').split('-')[0].toLowerCase();
+  const preference = location.pathname === '/'
+    ? [legacyLanguage, saved, browserLanguage].find(code => supported.includes(code))
+    : legacyLanguage;
+  if (supported.includes(preference) && (legacyLanguage || preference !== language)) {
     const url = new URL(location.href);
-    url.pathname = localePath(legacyLanguage);
+    url.pathname = localePath(preference);
     url.searchParams.delete('lang');
+    if (legacyLanguage) {
+      try { localStorage.setItem('edgefocus-lang', preference); } catch (_) { /* Compatibility still works. */ }
+    }
     location.replace(url.href);
     return;
   }
@@ -53,6 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   select.addEventListener('change', () => {
     if (!supported.includes(select.value)) return;
+    try { localStorage.setItem('edgefocus-lang', select.value); } catch (_) { /* Navigation still works. */ }
     const url = new URL(location.href);
     url.pathname = localePath(select.value);
     url.searchParams.delete('lang');

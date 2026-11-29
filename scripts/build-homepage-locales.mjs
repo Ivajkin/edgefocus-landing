@@ -21,6 +21,7 @@ function render(language) {
   let count = 0
   const localizedHtml = source
     .replace('<html lang="en" dir="ltr">', `<html lang="${language}" dir="${language === 'ar' ? 'rtl' : 'ltr'}">`)
+    .replace(`<option value="${language}">`, `<option value="${language}" selected>`)
     .replace(`<link rel="canonical" href="${origin}">`, `<link rel="canonical" href="${canonical}">`)
     .replace(`property="og:url" content="${origin}"`, `property="og:url" content="${canonical}"`)
     .replace(/(<([\w-]+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (_, open, tag, key, current, end) => {
