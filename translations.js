@@ -1,6 +1,16 @@
 // Public landing-page copy. Demo content is illustrative.
 window.EDGEFOCUS_COPY = {
   "en": {
+    "fridayQuestion": "What did we promise the client by Friday, who owns each deliverable, and what still lacks confirmation?",
+    "fridayAsOf": "As of Thursday at 5 pm, the client had confirmed receipt of one of two deliverables.",
+    "fridayWebsite": "Anna — send the website preview link by Friday. The client confirmed it opens.",
+    "fridayPlan": "Ilya — send the campaign media plan by Friday. The project has no confirmation of receipt yet.",
+    "fridayAgreementLink": "Read the client agreement",
+    "fridayReplyLink": "Read the client’s reply",
+    "fridayMeeting": "Project meeting · Tuesday",
+    "fridayEmail": "Client email · Thursday, 5 pm",
+    "fridayAgreement": "“By Friday, Anna will send the website preview link and Ilya will send the campaign media plan. Please confirm receipt of each item.”",
+    "fridayReply": "“I received the website link from Anna and the preview opens. I’m still waiting for the media plan.”",
     "skip": "Skip to content",
     "navHow": "How it works",
     "navPlans": "Plans",
@@ -105,6 +115,16 @@ window.EDGEFOCUS_COPY = {
     "launchPartnerAction": "Explore the partner program"
   },
   "ru": {
+    "fridayQuestion": "Что мы обещали клиенту к пятнице, кто отвечает за каждый результат и по каким пунктам ещё нет подтверждения?",
+    "fridayAsOf": "К 17:00 четверга заказчик подтвердил получение одного из двух результатов.",
+    "fridayWebsite": "Анна отвечает за ссылку на предпросмотр сайта к пятнице. Заказчик получил ссылку и открыл сайт.",
+    "fridayPlan": "Илья отвечает за медиаплан кампании к пятнице. Подтверждения от заказчика пока нет.",
+    "fridayAgreementLink": "Открыть договорённость с заказчиком",
+    "fridayReplyLink": "Открыть ответ заказчика",
+    "fridayMeeting": "Протокол встречи · вторник",
+    "fridayEmail": "Письмо заказчика · четверг, 17:00",
+    "fridayAgreement": "«Договорились, что к пятнице Анна пришлёт ссылку на предпросмотр сайта, а Илья — медиаплан кампании. Просим подтвердить получение каждого материала».",
+    "fridayReply": "«Ссылку от Анны получил, предпросмотр открывается. Медиаплан пока жду».",
     "skip": "К содержанию",
     "navHow": "Как работает",
     "navPlans": "Тарифы",
@@ -209,6 +229,16 @@ window.EDGEFOCUS_COPY = {
     "launchPartnerAction": "Партнёрская программа"
   },
   "ar": {
+    "fridayQuestion": "بماذا وعدنا العميل بحلول الجمعة، ومن المسؤول عن كل بند، وما الذي لم يؤكد العميل استلامه بعد؟",
+    "fridayAsOf": "حتى الخامسة مساء الخميس، أكّد العميل استلام بند واحد من أصل بندين.",
+    "fridayWebsite": "تتولى آنا إرسال رابط معاينة الموقع بحلول الجمعة. أكّد العميل أنه استلم الرابط وتمكّن من فتحه.",
+    "fridayPlan": "يتولى إيليا إرسال الخطة الإعلامية للحملة بحلول الجمعة. لم يرد بعد تأكيد من العميل باستلامها.",
+    "fridayAgreementLink": "عرض الاتفاق مع العميل",
+    "fridayReplyLink": "عرض رد العميل",
+    "fridayMeeting": "محضر الاجتماع · الثلاثاء",
+    "fridayEmail": "رسالة العميل · الخميس، الخامسة مساءً",
+    "fridayAgreement": "«اتفقنا على أن ترسل آنا رابط معاينة الموقع وأن يرسل إيليا الخطة الإعلامية للحملة بحلول الجمعة. يُرجى تأكيد استلام كل بند على حدة».",
+    "fridayReply": "«استلمت الرابط من آنا وتمكنت من فتح معاينة الموقع. ما زلت أنتظر الخطة الإعلامية».",
     "skip": "الانتقال إلى المحتوى",
     "navHow": "آلية العمل",
     "navPlans": "الخطط",
@@ -313,6 +343,16 @@ window.EDGEFOCUS_COPY = {
     "launchPartnerAction": "برنامج الشركاء — بالإنجليزية"
   },
   "zh": {
+    "fridayQuestion": "我们答应在周五前向客户交付什么？每项由谁负责？哪些还没有收到客户确认？",
+    "fridayAsOf": "截至周四下午五点，两项交付中，客户已确认收到一项。",
+    "fridayWebsite": "安娜负责在周五前发送网站预览链接。客户已收到链接，并确认可以打开预览。",
+    "fridayPlan": "伊利亚负责在周五前发送广告投放计划。项目记录中尚无客户收件确认。",
+    "fridayAgreementLink": "查看与客户的约定",
+    "fridayReplyLink": "查看客户回复",
+    "fridayMeeting": "项目会议纪要 · 周二",
+    "fridayEmail": "客户邮件 · 周四下午五点",
+    "fridayAgreement": "“双方约定，安娜在周五前发送网站预览链接，伊利亚在周五前发送广告投放计划。请分别确认收件。”",
+    "fridayReply": "“我已收到安娜发来的链接，可以打开网站预览。广告投放计划还在等。”",
     "skip": "跳转到正文",
     "navHow": "工作方式",
     "navPlans": "套餐",
