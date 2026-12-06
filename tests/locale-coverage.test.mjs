@@ -75,7 +75,7 @@ test('Arabic and simplified Chinese content are preserved alongside English and 
 test('displayed prices use RUB for Russian and USD for the other locales', () => {
     const copy = loadCopy();
     for (const locale of locales) {
-        for (const key of ['freePrice', 'proPrice']) {
+        for (const key of ['freePrice', 'proPrice', 'executivePrice', 'businessPrice']) {
             assert.match(copy[locale][key], locale === 'ru' ? /₽/ : /\$/);
             assert.doesNotMatch(copy[locale][key], locale === 'ru' ? /\$/ : /₽/);
         }

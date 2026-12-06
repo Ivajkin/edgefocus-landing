@@ -79,5 +79,54 @@ document.addEventListener('DOMContentLoaded', () => {
     translate();
     document.dispatchEvent(new CustomEvent('edgefocus:demo'));
   });
+
+  const fridayDemo = document.querySelector('#friday');
+  if (fridayDemo) {
+    fridayDemo.addEventListener('toggle', () => {
+      if (fridayDemo.open) document.dispatchEvent(new CustomEvent('edgefocus:demo'));
+    });
+  }
+
+  function revealCitation(hash, moveFocus = true) {
+    if (!hash || hash.length < 2) return false;
+    const id = hash.slice(1);
+    if (!['friday-agreement', 'friday-reply'].includes(id)) return false;
+    const target = document.getElementById(id);
+    if (!target) return false;
+    let node = target.parentElement;
+    while (node) {
+      if (node.tagName === 'DETAILS') node.open = true;
+      node = node.parentElement;
+    }
+    if (moveFocus) {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (typeof target.scrollIntoView === 'function') {
+        target.scrollIntoView({block: 'nearest', behavior: reduced ? 'auto' : 'smooth'});
+      }
+      if (typeof target.focus === 'function') target.focus({preventScroll: true});
+    }
+    return true;
+  }
+
+  document.querySelectorAll('.friday-citations a[href^="#"]').forEach(link => {
+    link.addEventListener('click', event => {
+      const hash = link.getAttribute('href');
+      if (revealCitation(hash, true)) {
+        event.preventDefault();
+        if (history && typeof history.replaceState === 'function') {
+          history.replaceState(null, '', hash);
+        }
+      }
+    });
+  });
+
+  window.addEventListener('hashchange', () => {
+    revealCitation(location.hash, true);
+  });
+  if (location.hash === '#friday' && fridayDemo) {
+    fridayDemo.open = true;
+  } else {
+    revealCitation(location.hash, false);
+  }
   translate();
 });

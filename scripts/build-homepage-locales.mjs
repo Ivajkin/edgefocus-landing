@@ -38,7 +38,8 @@ function render(language) {
     .replace(/href="en\/(eva|developers|partners)\//g, (href, page) => language === 'ru' ? `href="ru/${page}/` : href)
     .replace(/(\b(?:href|src)=")(?![a-z][a-z+.-]*:|[\/#])([^"]+)"/gi, (_, prefix, path) => prefix + '/' + path + '"')
     .replace(/content="assets\/icons\/mstile-150x150\.png"/, 'content="/assets/icons/mstile-150x150.png"')
-    .replace(/href="\/retro\/\?([^"]+)"/, (href, query) => language === 'ru' ? `href="/retro/ru/?${query}"` : href)
+    .replace(/href="\/retro\/\?([^"]+)"/g, (href, query) => language === 'ru' ? `href="/retro/ru/?${query}"` : href)
+    .replace('id="portfolio-link" href="https://edgeivaikin.com/cases/"', `id="portfolio-link" href="https://edgeivaikin.com/${language}/cases/"`)
   if (count !== [...source.matchAll(/\bdata-i18n="/g)].length) {
     throw new Error('Translatable homepage elements must contain plain text')
   }

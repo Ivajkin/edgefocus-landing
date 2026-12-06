@@ -17,6 +17,11 @@ test('localized homepages match the generator and have static localized canonica
     assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`))
     assert.ok(html.includes(`property="og:url" content="${origin}${path}"`))
     assert.ok(html.includes('href="#pricing"'))
+    assert.ok(html.includes(`id="portfolio-link" href="https://edgeivaikin.com/${lang}/cases/"`))
+    if (lang === 'ru') {
+      assert.equal((html.match(/href="\/retro\/ru\/\?/g) || []).length, 2)
+      assert.equal((html.match(/href="\/retro\/\?/g) || []).length, 0)
+    }
     assert.ok(!html.includes('<base '))
     assert.ok(sitemap.includes(`${origin}${path}</loc>`))
     for (const target of html.matchAll(/\b(?:src|href)="(\/[^"#? ]+)[^"]*"/g)) {
