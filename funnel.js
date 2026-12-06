@@ -3,8 +3,9 @@
     'use strict';
 
     const CAMPAIGN_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'yclid', 'gclid', 'fbclid'];
-    const ACTIONS = ['signup', 'login', 'demo', 'contact', 'plans', 'eva', 'developer', 'partner', 'partner-apply'];
-    const PLACEMENTS = ['nav', 'hero', 'demo', 'pricing', 'footer', 'page', 'team'];
+    const ACTIONS = ['signup', 'login', 'demo', 'contact', 'plans', 'eva', 'developer', 'partner', 'partner-apply', 'skill', 'brief-copy', 'modal-open', 'dismiss'];
+    const PLACEMENTS = ['nav', 'hero', 'demo', 'pricing', 'footer', 'page', 'team', 'float', 'exit', 'modal'];
+    const CRO_EVENTS = ['cro_prompt_view', 'cro_prompt_dismiss', 'cro_lead_brief'];
     const LOCALES = ['en', 'ru', 'ar', 'zh'];
     const QA_MARKERS = ['qa', 'audit', 'verify', 'deploy'];
     const INTENTS = ['eva', 'developer'];
@@ -46,6 +47,9 @@
         try {
             if (typeof window.ym === 'function') window.ym(108284737, 'reachGoal', name, properties);
         } catch (_) { /* Navigation and the demo work with analytics blocked. */ }
+        try {
+            if (typeof window.gtag === 'function') window.gtag('event', name, properties);
+        } catch (_) { /* GA4 is additive and never blocks interaction. */ }
     }
 
     function updateAppLinks() {
@@ -146,6 +150,14 @@
 
         // The illustration dispatches this after changing state; ignore arbitrary detail.
         document.addEventListener('edgefocus:demo', () => track('demo_interaction', 'demo', 'toggle'));
+
+        // CRO prompts emit only fixed allowlisted event names, placements and actions.
+        document.addEventListener('edgefocus:cro', event => {
+            const detail = event?.detail || {};
+            if (!CRO_EVENTS.includes(detail.event)) return;
+            const action = ACTIONS.includes(detail.action) ? detail.action : 'view';
+            track(detail.event, detail.placement, action);
+        });
 
         const pricing = document.querySelector('#pricing');
         if (pricing && typeof window.IntersectionObserver === 'function') {
