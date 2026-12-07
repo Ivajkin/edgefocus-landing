@@ -108,6 +108,9 @@
       demoEngaged: false,
       floatShown: false,
       exitShown: false,
+      maxScrollY: 0,
+      lastPointerY: Infinity,
+      movingUp: false,
       startedAt: Date.now(),
     };
 
@@ -171,6 +174,9 @@
     });
 
     if (leadModal) {
+      leadModal.addEventListener('cancel', () => {
+        emit('cro_prompt_dismiss', 'modal', 'dismiss');
+      });
       leadModal.addEventListener('click', event => {
         if (event.target === leadModal) {
           closeDialog(leadModal);
@@ -318,6 +324,7 @@
 
     let scrollTimer = null;
     window.addEventListener('scroll', () => {
+      if (window.scrollY > state.maxScrollY) state.maxScrollY = window.scrollY;
       if (scrollTimer) return;
       scrollTimer = window.setTimeout(() => {
         scrollTimer = null;
@@ -327,6 +334,10 @@
 
     // Desktop-only exit-intent soft card (#cro-exit)
     if (exitModal) {
+      exitModal.addEventListener('cancel', () => {
+        snooze(EXIT_KEY);
+        emit('cro_prompt_dismiss', 'exit', 'dismiss');
+      });
       exitModal.addEventListener('click', event => {
         if (event.target === exitModal || event.target?.closest?.('[data-cro-close]')) {
           closeDialog(exitModal);
@@ -338,20 +349,38 @@
       const isDesktopFinePointer = () =>
         window.innerWidth >= 900 &&
         typeof window.matchMedia === 'function' &&
-        window.matchMedia('(pointer: fine)').matches;
+        (window.matchMedia('(any-pointer: fine)').matches || window.matchMedia('(pointer: fine)').matches);
 
-      document.addEventListener('mouseout', event => {
+      document.addEventListener('mousemove', event => {
+        if (typeof event.clientY !== 'number') return;
+        state.movingUp = event.clientY < state.lastPointerY;
+        state.lastPointerY = event.clientY;
+      }, { passive: true });
+
+      function tryTriggerExit(event) {
         if (!canPersist || state.exitShown || state.converted || !isDesktopFinePointer()) return;
-        if (isSnoozed(EXIT_KEY) || isSnoozed(FLOAT_KEY)) return;
-        if (leadModal && leadModal.open) return;
-        if (event.relatedTarget !== null || event.clientY > 8) return;
-        if (Date.now() - state.startedAt < 12000 || state.heroVisible) return;
+        if (isSnoozed(EXIT_KEY)) return;
+        if ((leadModal && leadModal.open) || exitModal.open) return;
+
+        const y = typeof event.clientY === 'number' ? event.clientY : Infinity;
+        const nearTop = y <= 36 || (y <= 90 && state.movingUp && state.lastPointerY <= 140);
+        if (!nearTop) return;
+
+        const engaged = (Date.now() - state.startedAt >= 5000) || state.demoEngaged || state.maxScrollY >= 120;
+        if (!engaged) return;
 
         state.exitShown = true;
         snooze(EXIT_KEY);
         hideFloat(false);
         openDialog(exitModal);
         emit('cro_prompt_view', 'exit', 'view');
+      }
+
+      document.documentElement.addEventListener('mouseleave', tryTriggerExit);
+      document.addEventListener('mouseout', event => {
+        if (event.relatedTarget === null && !event.toElement) {
+          tryTriggerExit(event);
+        }
       });
     }
 

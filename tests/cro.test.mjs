@@ -68,3 +68,83 @@ test('analytics initializes GA4 cross-domain linker only on production without Q
   assert.match(source, /edgefocus\.ru/);
   assert.match(source, /edgefocus\.io/);
 });
+
+test('exit-intent triggers reliably on desktop upward leave after engagement and stays off on mobile', () => {
+  const source = read('cro.js');
+
+  function runScenario({ width, finePointer, scrollY }) {
+    const docListeners = new Map();
+    const rootListeners = new Map();
+    const winListeners = new Map();
+    const store = new Map();
+    const emitted = [];
+    let opened = false;
+
+    const exitModal = {
+      open: false,
+      addEventListener() {},
+      showModal() { this.open = true; opened = true; },
+      close() { this.open = false; },
+    };
+
+    const document = {
+      readyState: 'complete',
+      documentElement: {
+        lang: 'ru',
+        scrollHeight: 3000,
+        addEventListener(type, fn) {
+          if (!rootListeners.has(type)) rootListeners.set(type, []);
+          rootListeners.get(type).push(fn);
+        },
+      },
+      querySelector(sel) { return sel === '#cro-exit' ? exitModal : null; },
+      addEventListener(type, fn) {
+        if (!docListeners.has(type)) docListeners.set(type, []);
+        docListeners.get(type).push(fn);
+      },
+      dispatchEvent(ev) { emitted.push(ev.detail); },
+    };
+
+    const window = {
+      innerWidth: width,
+      innerHeight: 900,
+      scrollY: 0,
+      localStorage: {
+        getItem: k => store.get(k) ?? null,
+        setItem: (k, v) => store.set(k, String(v)),
+        removeItem: k => store.delete(k),
+      },
+      matchMedia: q => ({ matches: finePointer && q.includes('fine') }),
+      addEventListener(type, fn) {
+        if (!winListeners.has(type)) winListeners.set(type, []);
+        winListeners.get(type).push(fn);
+      },
+      setTimeout: fn => { fn(); return 1; },
+    };
+
+    vm.runInNewContext(source, {
+      window,
+      document,
+      CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init?.detail; } },
+      Date,
+      Number,
+      Infinity,
+    });
+
+    // Simulate scrolling & upward pointer motion leaving near top edge (clientY = 24)
+    window.scrollY = scrollY;
+    (winListeners.get('scroll') || []).forEach(fn => fn());
+    (docListeners.get('mousemove') || []).forEach(fn => fn({ clientY: 110 }));
+    (docListeners.get('mousemove') || []).forEach(fn => fn({ clientY: 45 }));
+    (rootListeners.get('mouseleave') || []).forEach(fn => fn({ clientY: 24 }));
+    return { opened, emitted, snoozed: store.has('edgefocus-cro-exit-snooze-v1') };
+  }
+
+  const desktop = runScenario({ width: 1440, finePointer: true, scrollY: 200 });
+  assert.equal(desktop.opened, true, 'desktop upward leave after engagement should open exit-intent');
+  assert.equal(desktop.snoozed, true, 'showing exit-intent must set 7-day snooze');
+  assert.deepEqual(JSON.parse(JSON.stringify(desktop.emitted)), [{ event: 'cro_prompt_view', placement: 'exit', action: 'view' }]);
+
+  const mobile = runScenario({ width: 390, finePointer: false, scrollY: 200 });
+  assert.equal(mobile.opened, false, 'exit-intent must never open on mobile/touch viewports');
+});
