@@ -3,7 +3,7 @@
     'use strict';
 
     const CAMPAIGN_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'yclid', 'gclid', 'fbclid'];
-    const ACTIONS = ['signup', 'login', 'demo', 'contact', 'plans', 'eva', 'developer', 'partner', 'partner-apply', 'skill', 'brief-copy', 'modal-open', 'dismiss'];
+    const ACTIONS = ['signup', 'login', 'demo', 'contact', 'plans', 'eva', 'developer', 'partner', 'partner-apply', 'delivery', 'skill', 'brief-copy', 'modal-open', 'dismiss'];
     const PLACEMENTS = ['nav', 'hero', 'demo', 'pricing', 'footer', 'page', 'team', 'float', 'exit', 'modal'];
     const CRO_EVENTS = ['cro_prompt_view', 'cro_prompt_dismiss', 'cro_lead_brief'];
     const LOCALES = ['en', 'ru', 'ar', 'zh'];

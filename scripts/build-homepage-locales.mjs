@@ -40,6 +40,7 @@ function render(language) {
     .replace(/content="assets\/icons\/mstile-150x150\.png"/, 'content="/assets/icons/mstile-150x150.png"')
     .replace(/href="\/retro\/\?([^"]+)"/g, (href, query) => language === 'ru' ? `href="/retro/ru/?${query}"` : href)
     .replace('id="portfolio-link" href="https://edgeivaikin.com/cases/"', `id="portfolio-link" href="https://edgeivaikin.com/${language}/cases/"`)
+    .replace('href="https://edgeivaikin.com/?utm_source=edgefocus', `href="https://edgeivaikin.com/${language}/?utm_source=edgefocus`)
   if (count !== [...source.matchAll(/\bdata-i18n="/g)].length) {
     throw new Error('Translatable homepage elements must contain plain text')
   }

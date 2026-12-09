@@ -83,3 +83,9 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:
 .cro-modal-alt a,.cro-link-btn{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .cro-link-btn{background:transparent;border:0;padding:0;font-size:inherit;cursor:pointer}
 @media(max-width:640px){.cro-float{inset-inline:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;padding:12px 14px;gap:10px}.cro-float-body{display:none}.cro-float-title{font-size:13.5px}.cro-float-actions .button{min-height:40px;font-size:12.5px;padding:8px 10px}.cro-modal-inner{padding:20px}}
+
+/* P11: delivery band linking the product page to the Edge delivery vendor. */
+.delivery-band{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;border-top:2px solid var(--blue);padding-top:26px;align-items:start}
+.delivery-band h2{font-size:30px;max-width:22ch;margin:0}
+.delivery-copy p{max-width:52ch;color:var(--muted);margin:0 0 22px}
+@media(max-width:760px){.delivery-band{grid-template-columns:1fr;gap:14px}.delivery-band h2{font-size:23px}.delivery-copy p{margin-bottom:18px}}

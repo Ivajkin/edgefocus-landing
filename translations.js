@@ -1,6 +1,9 @@
 // Public landing-page copy. Demo content is illustrative.
 window.EDGEFOCUS_COPY = {
   "en": {
+    "deliveryTitle": "Delivery and rollout with Edge Ecosystem",
+    "deliveryBody": "EdgeFocus is built by Edge Ecosystem. The same team delivers implementations, connects existing systems and runs the rollout with your team. Scope, acceptance criteria and terms are agreed before work starts.",
+    "deliveryAction": "Discuss delivery",
     "fridayLabel": "EVA · Commitment trace",
     "fridayQuestion": "What did we promise the client by Friday, who owns each deliverable, and what still lacks confirmation?",
     "fridayAsOf": "As of Thursday at 5 pm, the client had confirmed receipt of one of two deliverables.",
@@ -181,6 +184,9 @@ window.EDGEFOCUS_COPY = {
     "croExitConsult": "Prepare a quick brief"
   },
   "ru": {
+    "deliveryTitle": "Поставка и внедрение с Edge Ecosystem",
+    "deliveryBody": "EdgeFocus делает Edge Ecosystem. Та же команда ведёт внедрение, связывает существующие системы и проводит запуск вместе с вашей командой. Объём, критерии приёмки и условия согласуем до начала работ.",
+    "deliveryAction": "Обсудить поставку",
     "fridayLabel": "EVA · Проверка обязательств",
     "fridayQuestion": "Что мы обещали клиенту к пятнице, кто отвечает за каждый результат и по каким пунктам ещё нет подтверждения?",
     "fridayAsOf": "К 17:00 четверга заказчик подтвердил получение одного из двух результатов.",
@@ -361,6 +367,9 @@ window.EDGEFOCUS_COPY = {
     "croExitConsult": "Собрать короткий бриф"
   },
   "ar": {
+    "deliveryTitle": "التسليم والتشغيل مع Edge Ecosystem",
+    "deliveryBody": "EdgeFocus من بناء Edge Ecosystem. الفريق نفسه ينفّذ عمليات التسليم ويربط الأنظمة القائمة ويشغّل الإطلاق مع فريقكم، ويُتفق على النطاق ومعايير القبول والشروط قبل بدء العمل.",
+    "deliveryAction": "ناقش التسليم",
     "fridayLabel": "EVA · تتبّع الالتزامات",
     "fridayQuestion": "بماذا وعدنا العميل بحلول الجمعة، ومن المسؤول عن كل بند، وما الذي لم يؤكد العميل استلامه بعد؟",
     "fridayAsOf": "حتى الخامسة مساء الخميس، أكّد العميل استلام بند واحد من أصل بندين.",
@@ -541,6 +550,9 @@ window.EDGEFOCUS_COPY = {
     "croExitConsult": "جهّز ملخصًا سريعًا"
   },
   "zh": {
+    "deliveryTitle": "由 Edge Ecosystem 负责交付与上线",
+    "deliveryBody": "EdgeFocus 由 Edge Ecosystem 打造。同一支团队负责实施、连接既有系统，并与贵团队一起完成上线。范围、验收标准和条件在开工前商定。",
+    "deliveryAction": "讨论交付",
     "fridayLabel": "EVA · 承诺追踪",
     "fridayQuestion": "我们答应在周五前向客户交付什么？每项由谁负责？哪些还没有收到客户确认？",
     "fridayAsOf": "截至周四下午五点，两项交付中，客户已确认收到一项。",
